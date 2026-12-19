@@ -85,7 +85,7 @@ def make_closing():
     draw.text((72, 520), 'EIGHT YEARS OF', font=font(68, True), fill=NAVY)
     draw.text((72, 625), 'RARE EARTH NEWS', font=font(64, True), fill=NAVY)
     draw.text((72, 730), '& COMMENTARY', font=font(64, True), fill=NAVY)
-    lines(draw, 'Independent retail investor perspectives since 2010.', 72, 975, font(49), INK, 915, 1.45)
+    lines(draw, 'Independent RE retail investor since 2010.', 72, 975, font(49), INK, 915, 1.45)
     image.save(OUTPUT / 'REI_09_read_more.jpg', quality=91, optimize=True)
 
 
