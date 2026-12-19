@@ -1,0 +1,21 @@
+name: Test REI Forum Feed
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test-feed:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get repository files
+        uses: actions/checkout@v4
+
+      - name: Run REI feed reader
+        run: python rei_feed.py
+
+      - name: Save results for download
+        uses: actions/upload-artifact@v4
+        with:
+          name: REI-latest-posts
+          path: rei_latest_posts.json
