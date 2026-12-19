@@ -44,3 +44,77 @@ def get_posts():
             request, timeout=30
         ) as response:
             content = response.read()
+
+    except urllib.error.HTTPError as error:
+        raise RuntimeError(
+            f"Forum refused RSS request: HTTP {error.code}"
+        ) from error
+
+    root = ET.fromstring(content)
+    selected = []
+    seen = set()
+
+    dc_creator = (
+        "{http://purl.org/dc/elements/1.1/}creator"
+    )
+
+    for item in root.findall("./channel/item"):
+        author = item.findtext(dc_creator, "").strip()
+
+        if author.lower() != AUTHOR:
+            continue
+
+        title = item.findtext("title", "")
+        message = item.findtext("description", "")
+        link = item.findtext("link", "")
+        date_text = item.findtext("pubDate", "")
+
+        if not link or link in seen:
+            continue
+
+        seen.add(link)
+
+        try:
+            timestamp = parsedate_to_datetime(
+                date_text
+            ).timestamp()
+        except (ValueError, TypeError):
+            timestamp = 0
+
+        selected.append({
+            "title": clean_text(title),
+            "commentary": clean_text(message),
+            "date": date_text,
+            "timestamp": timestamp,
+            "url": link
+        })
+
+    selected.sort(
+        key=lambda post: post["timestamp"],
+        reverse=True
+    )
+
+    return selected[:MAX_POSTS]
+
+
+if __name__ == "__main__":
+    posts = get_posts()
+
+    with open(
+        "rei_latest_posts.json",
+        "w",
+        encoding="utf-8"
+    ) as file:
+        json.dump(
+            posts,
+            file,
+            indent=2,
+            ensure_ascii=False
+        )
+
+    print(f"Found {len(posts)} REI posts.")
+
+    for post in posts:
+        print("\n" + post["title"])
+        print(post["commentary"][:180])
+        print(post["url"])
