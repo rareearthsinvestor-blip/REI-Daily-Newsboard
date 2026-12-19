@@ -65,6 +65,21 @@ def frame():
     return image, draw
 
 
+def make_opening():
+    image, draw = frame()
+    draw.text((72, 420), 'WELCOME TO', font=font(55, True), fill=NAVY)
+    draw.text((72, 540), 'REI DAILY', font=font(85, True), fill=NAVY)
+    draw.text((72, 655), 'NEWSBOARD', font=font(85, True), fill=NAVY)
+    draw.rectangle((72, 815, 980, 826), fill=GOLD)
+    lines(draw, 'Independent RE retail investor since 2010', 72, 925,
+          font(52, True), NAVY, 925, 1.4)
+    lines(draw, 'Eight years of sector news and commentary', 72, 1160,
+          font(48), INK, 925, 1.4)
+    draw.text((72, 1450), "Swipe to explore today's discussions",
+              font=font(35, True), fill='#906B16')
+    image.save(OUTPUT / 'REI_00_welcome.jpg', quality=91, optimize=True)
+
+
 def make_post(post, index, total):
     image, draw = frame()
     title = re.sub(r'\s+', ' ', post.get('title', '')).strip()
@@ -85,7 +100,8 @@ def make_closing():
     draw.text((72, 520), 'EIGHT YEARS OF', font=font(68, True), fill=NAVY)
     draw.text((72, 625), 'RARE EARTH NEWS', font=font(64, True), fill=NAVY)
     draw.text((72, 730), '& COMMENTARY', font=font(64, True), fill=NAVY)
-    lines(draw, 'Independent RE retail investor since 2010.', 72, 975, font(49), INK, 915, 1.45)
+    lines(draw, 'Independent RE retail investor since 2010.', 72, 975,
+          font(49), INK, 915, 1.45)
     image.save(OUTPUT / 'REI_09_read_more.jpg', quality=91, optimize=True)
 
 
@@ -93,7 +109,8 @@ if __name__ == '__main__':
     posts = json.loads(DATA.read_text(encoding='utf-8'))
     if not posts:
         raise SystemExit('No matching REI posts. No images created.')
+    make_opening()
     for index, post in enumerate(posts[:8], start=1):
         make_post(post, index, min(len(posts), 8))
     make_closing()
-    print(f'Created {min(len(posts), 8)} topic slides and closing slide in {OUTPUT}')
+    print(f'Created {min(len(posts), 8)} topic slides, opening and closing slides.')
