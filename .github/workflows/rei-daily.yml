@@ -1,0 +1,29 @@
+name: REI Daily Newsboard
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 12 * * *'
+
+jobs:
+  create-slides:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get repository files
+        uses: actions/checkout@v4
+
+      - name: Install image library
+        run: python -m pip install Pillow
+
+      - name: Retrieve REI Forum posts
+        run: python rei_feed.py
+
+      - name: Generate mobile slides
+        run: python rei_slides.py
+
+      - name: Save slides for download
+        uses: actions/upload-artifact@v4
+        with:
+          name: REI-Daily-TikTok-Slides
+          path: rei_slides/*.jpg
