@@ -3,7 +3,7 @@ name: REI Daily Newsboard
 on:
   workflow_dispatch:
   schedule:
-    - cron: '30 12 * * *'
+        - cron: '30 16 * * *'
 
 jobs:
   create-slides:
